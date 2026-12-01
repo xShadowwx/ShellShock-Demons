@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <title>ShellShock Demons</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #090914; color: #f5f3ff;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      display: flex; flex-direction: column;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 22px; background: #111123;
+      border-bottom: 1px solid #292544;
+    }
+    h1 { margin: 0; font-size: 1.15rem; letter-spacing: .04em; }
+    .tag { color: #aaa4c8; font-size: .85rem; margin-top: 4px; }
+    a {
+      color: white; text-decoration: none; background: #7048e8;
+      padding: 10px 15px; border-radius: 9px; font-weight: 700;
+      white-space: nowrap;
+    }
+    a:hover { background: #825fff; }
+    main { flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 10px; }
+    .game-wrap {
+      flex: 1; min-height: 420px; overflow: hidden; border: 1px solid #302954;
+      border-radius: 14px; background: #050509;
+    }
+    iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
+    .note { color: #aaa4c8; font-size: .85rem; text-align: center; margin: 0 0 4px; }
+    @media (max-width: 600px) {
+      header { padding: 13px; }
+      h1 { font-size: 1rem; }
+      .tag { font-size: .75rem; }
+      main { padding: 8px; }
+      .game-wrap, iframe { min-height: 65vh; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SHELLSHOCK DEMONS</h1>
+      <div class="tag">Play Shell Shockers</div>
+    </div>
+    <a href="https://shellshock.io/" target="_blank" rel="noopener noreferrer">Open Official Game ↗</a>
+  </header>
+  <main>
+    <div class="game-wrap">
+      <iframe
+        src="https://shellshock.io/"
+        title="Shell Shockers"
+        allow="fullscreen; autoplay; gamepad"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+    </div>
+    <p class="note">If the game does not load here, use “Open Official Game” above. The game may block embedded play.</p>
+  </main>
+</body>
+</html>
