@@ -7,8 +7,9 @@
   <title>ShellShock Demons</title>
   <style>
     * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      margin: 0; min-height: 100vh; background: #090914; color: #f5f3ff;
+      min-height: 100vh; background: #090914; color: #f5f3ff;
       font-family: Inter, system-ui, Arial, sans-serif;
       display: flex; flex-direction: column;
     }
@@ -19,25 +20,31 @@
     }
     h1 { margin: 0; font-size: 1.15rem; letter-spacing: .04em; }
     .tag { color: #aaa4c8; font-size: .85rem; margin-top: 4px; }
-    a {
-      color: white; text-decoration: none; background: #7048e8;
+    .actions { display: flex; gap: 9px; align-items: center; }
+    button, .open-game {
+      color: white; border: 0; text-decoration: none; background: #7048e8;
       padding: 10px 15px; border-radius: 9px; font-weight: 700;
-      white-space: nowrap;
+      white-space: nowrap; cursor: pointer; font: inherit;
     }
-    a:hover { background: #825fff; }
+    button:hover, .open-game:hover { background: #825fff; }
     main { flex: 1; display: flex; flex-direction: column; padding: 14px; gap: 10px; }
-    .game-wrap {
-      flex: 1; min-height: 420px; overflow: hidden; border: 1px solid #302954;
-      border-radius: 14px; background: #050509;
+    .game-panel {
+      position: relative; flex: 1; min-height: 420px; overflow: hidden;
+      border: 1px solid #302954; border-radius: 14px; background: #050509;
     }
-    iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
+    #game-container { width: 100%; height: 100%; min-height: 420px; }
+    #game-container object {
+      display: block; width: 100%; height: 100%; min-height: 420px;
+      border: 0; background: #050509;
+    }
     .note { color: #aaa4c8; font-size: .85rem; text-align: center; margin: 0 0 4px; }
     @media (max-width: 600px) {
       header { padding: 13px; }
       h1 { font-size: 1rem; }
       .tag { font-size: .75rem; }
       main { padding: 8px; }
-      .game-wrap, iframe { min-height: 65vh; }
+      .game-panel, #game-container, #game-container object { min-height: 65vh; }
+      button, .open-game { padding: 9px 11px; font-size: .85rem; }
     }
   </style>
 </head>
@@ -45,21 +52,40 @@
   <header>
     <div>
       <h1>SHELLSHOCK DEMONS</h1>
-      <div class="tag">Play Shell Shockers</div>
+      <div class="tag">Shellshock.io</div>
     </div>
-    <a href="https://algebra.best/" target="_blank" rel="noopener noreferrer">Open Game ↗</a>
+    <div class="actions">
+      <button id="fullscreen-button" type="button">Fullscreen</button>
+      <a class="open-game" href="https://shellshock.io/" target="_blank" rel="noopener noreferrer">Open Game ↗</a>
+    </div>
   </header>
   <main>
-    <div class="game-wrap">
-      <iframe
-        src="https://algebra.best/"
-        title="Game"
-        allow="fullscreen; autoplay; gamepad"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin">
-      </iframe>
-    </div>
-    <p class="note">If the page does not load here, use “Open Game” above. The website may block being displayed inside an embedded frame.</p>
+    <section class="game-panel" aria-label="Shellshock.io game">
+      <div id="game-container">
+        <object
+          id="shellshock-game"
+          data="https://shellshock.io/"
+          type="text/html"
+          aria-label="Shellshock.io">
+          <p>Your browser could not display the embedded game. <a href="https://shellshock.io/">Open Shellshock.io</a>.</p>
+        </object>
+      </div>
+    </section>
+    <p class="note">The game is loaded from its official site. If it is blocked or refuses embedding, use a network where the game is permitted.</p>
   </main>
+  <script>
+    const gamePanel = document.querySelector(".game-panel");
+    document.getElementById("fullscreen-button").addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await gamePanel.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (error) {
+        console.error("Fullscreen is unavailable:", error);
+      }
+    });
+  </script>
 </body>
 </html>
